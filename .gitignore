@@ -1,33 +1,7 @@
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Python
+backend/.env
+backend/.venv/
+client/founderhub/node_modules/
+client/founderhub/dist/
 __pycache__/
-*.py[cod]
-*.pyo
-.venv/
-venv/
-env/
-
-# Node
-node_modules/
-dist/
-build/
-
-# IDE
+*.pyc
 .vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/

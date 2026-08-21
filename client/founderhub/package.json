@@ -1,1 +1,1 @@
-{"name":"founderhub","version":"1.0.0","type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"@vitejs/plugin-react":"latest","axios":"latest","react":"latest","react-dom":"latest","vite":"latest"},"devDependencies":{}}
+{"name":"founderhub","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"vite":"latest","react":"latest","react-dom":"latest","lucide-react":"latest"},"devDependencies":{}}

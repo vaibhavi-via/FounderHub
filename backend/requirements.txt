@@ -1,14 +1,10 @@
-fastapi
+ fastapi
 uvicorn[standard]
 sqlalchemy
 psycopg2-binary
-python-dotenv
-python-multipart
 pydantic
 pydantic-settings
-python-jose[cryptography]
-passlib[bcrypt]
-groq
+python-multipart
+pillow
 pytesseract
-Pillow
-alembic
+groq

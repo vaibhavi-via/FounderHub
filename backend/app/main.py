@@ -1,25 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .core.config import settings
-from .routers import startup, ai, cases, documents
-
-app = FastAPI(title="FounderHub API", version="1.0.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-app.include_router(startup.router, prefix="/api/startups", tags=["Startups"])
-app.include_router(ai.router, prefix="/api/ai", tags=["AI"])
-app.include_router(cases.router, prefix="/api/cases", tags=["Founder Cases"])
-app.include_router(documents.router, prefix="/api/documents", tags=["Documents"])
-
-@app.get("/")
-def root():
-    return {"name": "FounderHub API", "status": "running"}
-
-@app.get("/health")
-def health():
-    return {"status": "ok"}
+from .routers.ai import router as ai_router
+from .routers.data import router as data_router
+from .routers.ocr import router as ocr_router
+app=FastAPI(title='FounderHub API',version='1.0.0')
+app.add_middleware(CORSMiddleware,allow_origins=[x.strip() for x in settings.cors_origins.split(',')],allow_credentials=True,allow_methods=['*'],allow_headers=['*'])
+app.include_router(ai_router,prefix='/api/ai',tags=['AI']);app.include_router(data_router,prefix='/api',tags=['FounderHub']);app.include_router(ocr_router,prefix='/api/ocr',tags=['OCR'])
+@app.get('/')
+def root():return {'message':'FounderHub API'}
+@app.get('/health')
+def health():return {'status':'ok'}
